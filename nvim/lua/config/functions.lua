@@ -90,12 +90,12 @@ end
 vim.api.nvim_create_user_command("ToggleBG", toggle_background, {})
 
 -- Create a `daily_journal` entry
-
+--
 --- @param journal_dir string
 --- @param today string
 --- @return string | nil
 local function get_previous_journal_file(journal_dir, today)
-    local files = vim.fn.glob(journal_dir .. "/*.md", false, true)
+    local files = vim.fn.glob(journal_dir .. "/????-??-??-*.md", false, true)
     table.sort(files)
 
     local last = files[#files]
@@ -194,7 +194,9 @@ local function daily_journal()
     end
 end
 
-vim.api.nvim_create_user_command("Journal", daily_journal, {})
+vim.api.nvim_create_user_command("Journal", function()
+    vim.cmd.Obsidian("today")
+end, {})
 
 -- Tree-sitter auto-command on markdown
 vim.api.nvim_create_autocmd("FileType", {
